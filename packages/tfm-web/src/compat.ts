@@ -6,6 +6,26 @@ export interface TraQMarkdownItCompat {
   renderToResult(input: string, options?: RenderOptions, store?: StoreSnapshot): RenderResult;
 }
 
+export class traQMarkdownIt {
+  readonly store: unknown;
+  readonly plugins: unknown[];
+  readonly basePath?: string;
+
+  constructor(store: unknown = {}, plugins: unknown[] = [], basePath?: string) {
+    this.store = store;
+    this.plugins = plugins;
+    this.basePath = basePath;
+  }
+
+  render(input: string, _env?: unknown): RenderResult {
+    return renderStub(input, false);
+  }
+
+  renderInline(input: string, _env?: unknown): RenderResult {
+    return renderStub(input, true);
+  }
+}
+
 export function createTraQMarkdownItCompat(wasm: TfmWasmModule): TraQMarkdownItCompat {
   return {
     render(input: string, env?: unknown): string {
@@ -39,4 +59,31 @@ function normalizeCompatEnv(env: unknown): {
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+function renderStub(input: string, inline: boolean): RenderResult {
+  const renderedText = inline ? escapeHtml(input) : `<p>${escapeHtml(input)}</p>\n`;
+
+  return {
+    rawText: input,
+    renderedText,
+    plainText: input,
+    notificationText: input,
+    mentions: [],
+    channelReferences: [],
+    userIconReferences: [],
+    stamps: [],
+    stampEffects: [],
+    spoilers: [],
+    embeddings: [],
+  };
+}
+
+function escapeHtml(input: string): string {
+  return input
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }

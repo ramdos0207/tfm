@@ -1,0 +1,25 @@
+// Derived from traPtitech/traq-markdown-it tests/__snapshots__/embeddingExtractor.spec.ts.snap.
+// Original license: MIT. See ../LICENSE.note.md.
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`embeddingExtractor can extract a file from link url []() 1`] = `" link https://example.com/files/d7461966-e5d3-4c6d-9538-7c8605f45a1e "`;
+
+exports[`embeddingExtractor can extract a file from text with url at the end of it 1`] = `" attach! "`;
+
+exports[`embeddingExtractor can extract a file from text with url in middle of it 1`] = `" file https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 is file "`;
+
+exports[`embeddingExtractor can extract a file from url 1`] = `" "`;
+
+exports[`embeddingExtractor can extract a file from url and remove tail spaces 1`] = `" "`;
+
+exports[`embeddingExtractor can extract files from text with url in middle of it 1`] = `" file https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 and https://example.com/files/d7461966-e5d3-4c6d-9538-7c8605f45a1e are file "`;
+
+exports[`embeddingExtractor can extract normal url and do not remove that from message 1`] = `" won't be removed: https://yet.another.example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 "`;
+
+exports[`embeddingExtractor can ignore a file inside spoiler or code block from url 1`] = `" https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 "`;
+
+exports[`embeddingExtractor does not extract an invalid url 1`] = `" https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491- "`;
+
+exports[`embeddingExtractor does not extract internal url 1`] = `" https://example.com/somewhere "`;
+
+exports[`embeddingExtractor does not remove embedding url before url 1`] = `" https://example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 https://yet.another.example.com/files/e97518db-ebb8-450f-9b4a-273234e68491 "`;

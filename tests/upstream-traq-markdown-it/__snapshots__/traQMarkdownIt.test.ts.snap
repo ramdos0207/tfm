@@ -1,0 +1,31 @@
+// Derived from traPtitech/traq-markdown-it tests/__snapshots__/traQMarkdownIt.test.ts.snap.
+// Original license: MIT. See ../LICENSE.note.md.
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`index can render 1`] = `
+" po 
+:xx: 
+ message link 
+ https://example.com/messages/e97518db-ebb8-450f-9b4a-273234e68492 
+ https: // example.com /messages/ e97518db-ebb8- 450 f- 9 b4a- 273234 e68493
+ 
+ https://example.com/messages/e97518db-ebb8-450f-9b4a-273234e68494 
+ x 
+"
+`;
+
+exports[`index can render inline 1`] = `" po :xx::me: x x "`;
+
+exports[`index can render inline 2`] = `"- a!!aaa - a!!aa"`;
+
+exports[`index can render inline 3`] = `" p o !! po !!"`;
+
+exports[`index can render inline 4`] = `"aaa aa aaa aa"`;
+
+exports[`index can render inline 5`] = `" K A T E ​ X 55555 π ​ "`;
+
+exports[`index can render inline 6`] = `" n o t h ug e n o t h ug e n o tl a r g e n o tl a r g e n o tl a r g e "`;
+
+exports[`index can render inline 7`] = `" K A T E ​ X "`;
+
+exports[`index can render inline 8`] = `" example.dev example.show "`;

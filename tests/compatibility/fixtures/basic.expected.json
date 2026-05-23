@@ -1,0 +1,12 @@
+{
+  "rawText": "hello",
+  "renderedText": "<p>hello</p>\n",
+  "plainText": "hello",
+  "notificationText": "hello",
+  "mentions": [],
+  "channelReferences": [],
+  "userIconReferences": [],
+  "stamps": [],
+  "spoilers": [],
+  "embeddings": []
+}

@@ -35,12 +35,12 @@ traQ-flavored markdown の Rust 実装 **tfm**。現行 `traq-markdown-it` と *
 
 ## テスト配置
 
-| ディレクトリ | 役割 |
-|--------------|------|
+| ディレクトリ                       | 役割                                           |
+| ---------------------------------- | ---------------------------------------------- |
 | `tests/upstream-traq-markdown-it/` | 現行 JS ライブラリの public API テスト取り込み |
-| `tests/compatibility/` | tfm 固有の安定 fixture |
-| `tests/differential/` | JS 実装 vs tfm の差分 |
-| `tests/fixtures/` | markdown + expected JSON |
+| `tests/compatibility/`             | tfm 固有の安定 fixture                         |
+| `tests/differential/`              | JS 実装 vs tfm の差分                          |
+| `tests/fixtures/`                  | markdown + expected JSON                       |
 
 ## 検証コマンド
 
@@ -56,4 +56,5 @@ go test ./go/tfmwasm/...
 
 ## ドキュメント索引
 
-全要約とリンク一覧: .cursor/docs/index.md
+全てのドキュメントは日本語で作成する。
+主要なドキュメントは docs以下にあるほか、 .cursor/docs/index.md にドキュメントの要約と索引がある。

@@ -8,13 +8,13 @@
 
 **要約:** tfm は traQ-flavored markdown の Rust 実装。Web と Go で挙動を共有するため monorepo を分割する。
 
-| コンポーネント | 責務 |
-|----------------|------|
-| `crates/tfm-core` | 解析・レンダリング・AST・意味情報（pure Rust） |
-| `crates/tfm-web` | wasm-bindgen、`serde-wasm-bindgen` で JS ↔ core |
-| `crates/tfm-wasi` | wazero 向け WASI、JSON in/out の C ABI 風 export |
-| `packages/tfm-web` | npm、将来 `traq-markdown-it` facade |
-| `go/tfmwasm` | wazero 薄ラッパー |
+| コンポーネント     | 責務                                             |
+| ------------------ | ------------------------------------------------ |
+| `crates/tfm-core`  | 解析・レンダリング・AST・意味情報（pure Rust）   |
+| `crates/tfm-web`   | wasm-bindgen、`serde-wasm-bindgen` で JS ↔ core  |
+| `crates/tfm-wasi`  | wazero 向け WASI、JSON in/out の C ABI 風 export |
+| `packages/tfm-web` | npm、将来 `traq-markdown-it` facade              |
+| `go/tfmwasm`       | wazero 薄ラッパー                                |
 
 **データフロー:** Markdown + options + `StoreSnapshot` をアダプターへ。store はコールバックではなくスナップショットで渡し、テスト再現性とホスト間移植性を確保。
 

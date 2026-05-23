@@ -18,4 +18,4 @@ export type {
   UserIconReference,
 } from "./types";
 
-export { createTraQMarkdownItCompat } from "./compat";
+export { createTraQMarkdownItCompat, traQMarkdownIt } from "./compat";

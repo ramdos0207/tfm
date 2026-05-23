@@ -6,10 +6,22 @@
     "packages/tfm-web"
   ],
   "scripts": {
-    "test": "npm run typecheck --workspaces",
+    "test": "npm run test:unit && npm run test:upstream && npm run test:differential",
+    "test:unit": "node -e \"console.log('no npm unit tests yet')\"",
+    "test:upstream": "jest --config tests/upstream-traq-markdown-it/jest.config.ts",
+    "test:upstream:public": "jest --config tests/upstream-traq-markdown-it/jest.config.ts tests/upstream-traq-markdown-it/public",
+    "test:upstream:internal": "jest --config tests/upstream-traq-markdown-it/jest.config.ts tests/upstream-traq-markdown-it/internal",
+    "test:differential": "jest --config tests/differential/jest.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/markdown-it": "^14.1.2",
+    "jest": "^30.2.0",
+    "markdown-it": "^14.1.0",
+    "ts-dedent": "^2.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "engines": {

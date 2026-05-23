@@ -1,0 +1,12 @@
+{
+  "rawText": "!!secret!!",
+  "renderedText": "<p>!!secret!!</p>\n",
+  "plainText": "!!secret!!",
+  "notificationText": "!!secret!!",
+  "mentions": [],
+  "channelReferences": [],
+  "userIconReferences": [],
+  "stamps": [],
+  "spoilers": [],
+  "embeddings": []
+}
