@@ -1,0 +1,26 @@
+---
+description: tfm プロジェクト全体の方針とドキュメント参照
+alwaysApply: true
+---
+
+# tfm プロジェクト
+
+traQ-flavored markdown の Rust 実装。詳細要約は `.cursor/AGENTS.md`、索引は `.cursor/docs/index.md`。
+
+## 設計の原則
+
+- ロジックは `crates/tfm-core` に集約。`tfm-web` / `tfm-wasi` / `go/tfmwasm` は薄いアダプター
+- `StoreSnapshot` はホストコールバックではなく JSON 風データで渡す
+- 互換目標は `traq-markdown-it` の **観測可能な public API 挙動**（token 互換は non-goal）
+
+## 正式ドキュメント
+
+| トピック | パス |
+|----------|------|
+| アーキテクチャ | `docs/architecture.md` |
+| 互換性 | `docs/compatibility-policy.md` |
+| WASI ABI | `docs/abi.md` |
+
+## 変更時
+
+設計・方針を変えたら上記 `docs/` を更新し、`.cursor/docs/index.md` の要約がずれていれば合わせて修正する。

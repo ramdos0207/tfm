@@ -1,0 +1,8 @@
+/target/
+/node_modules/
+/packages/*/dist/
+/packages/*/pkg/
+/.wasm-pack/
+*.wasm
+*.profraw
+*.log

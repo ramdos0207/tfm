@@ -1,0 +1,24 @@
+---
+description: 互換・差分・fixture テストの配置と方針
+globs: tests/**
+alwaysApply: false
+---
+
+# テスト方針
+
+| パス | 用途 |
+|------|------|
+| `tests/upstream-traq-markdown-it/` | 現行 `traq-markdown-it` の public API テスト取り込み |
+| `tests/compatibility/` | tfm 固有の安定 fixture |
+| `tests/differential/` | JS 実装 vs tfm の差分ランナー（将来） |
+| `tests/fixtures/markdown/` | 入力 Markdown |
+| `tests/fixtures/expected/` | 期待 JSON（例: `basic.render.json`） |
+
+## 互換の焦点
+
+観測可能な出力（render 系 API、各種テキスト、semantic）。token / 未文書化プラグイン状態は対象外。
+
+差分が合意できたら `tests/fixtures/expected` へ昇格。
+
+→ 各 README: `tests/*/README.md`  
+→ ポリシー: `docs/compatibility-policy.md`

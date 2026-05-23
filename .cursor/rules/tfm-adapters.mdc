@@ -1,0 +1,29 @@
+---
+description: wasm / WASI / npm / Go アダプターの責務分界
+globs: crates/tfm-web/**,crates/tfm-wasi/**,packages/tfm-web/**,go/tfmwasm/**
+alwaysApply: false
+---
+
+# アダプター層
+
+## tfm-web（ブラウザ）
+
+- target: `wasm32-unknown-unknown`
+- `wasm-bindgen` + `serde-wasm-bindgen`
+- JS: `render(input, options, store)` / `renderInline` / `parse` → `JsValue`
+- `console_error_panic_hook` で panic を JS に表示
+
+## tfm-wasi（Go / wazero）
+
+- target: `wasm32-wasip1`（`wasm32-wasi` は使わない）
+- JSON in/out。入力: `{ markdown, options, store }`
+- エクスポート: `tfm_alloc`, `tfm_dealloc`, `tfm_render`, `tfm_render_inline`, `tfm_parse`, `tfm_free_result`
+- 戻り値パック: `(ptr << 32) | len` → コピー後 `tfm_free_result`
+
+## packages/tfm-web / go/tfmwasm
+
+- npm: 将来 wasm 成果物 + `traq-markdown-it` facade（`src/compat.ts`）
+- Go: `Renderer` が wasm をロードし JSON をやり取り。wasm 未ビルド時はテスト skip 可（`TFM_WASI_WASM`）
+
+→ ABI 詳細: `docs/abi.md`  
+→ 生成 wasm / `node_modules` / `target/` はコミットしない

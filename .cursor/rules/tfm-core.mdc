@@ -1,0 +1,25 @@
+---
+description: tfm-core の pure Rust API と拡張方針
+globs: crates/tfm-core/**
+alwaysApply: false
+---
+
+# tfm-core
+
+`crates/tfm-core` は wasm / JS / Go に依存しない pure Rust crate。
+
+## 公開 API
+
+- `render` / `render_inline` / `parse`
+- 型: `RenderOptions`, `ParseOptions`, `StoreSnapshot`, `RenderResult`, `ParseResult`, `TfmError`
+- semantic: mentions, channelReferences, userIconReferences, stamps, stampEffects, spoilers, embeddings
+- テキスト: rawText, renderedText, plainText, notificationText
+
+## 実装方針
+
+- パーサー・レンダラー・semantic 抽出の変更は **この crate のみ** で行う
+- アダプター側にビジネスロジックを逃がさない
+- 現状はスタブ（例: `render("hello")` → `<p>hello</p>\n`、最低限 HTML escape）
+
+→ アーキテクチャ: `docs/architecture.md`
+→ 互換対象: `docs/compatibility-policy.md`
